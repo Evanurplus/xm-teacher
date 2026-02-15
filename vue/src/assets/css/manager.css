@@ -1,0 +1,87 @@
+
+.manager-container {
+    background-color: #f8f8ff;
+    min-height: 100vh;
+}
+
+.manager-header {
+    height: 60px;
+    background-color: #99cfff;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
+}
+
+
+.manager-header-left {
+    background-color: #99cfff;
+    width: 330px;
+    height: 100%;
+    padding-left: 10px;
+    margin-right: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.manager-header-left img {
+    width: 50px; /* 设置图片宽度 */
+    height: 50px; /* 保持图片比例 */
+}
+
+.manager-header-left .title {
+    font-size: 20px;
+    font-weight: bold;
+    margin-left: 10px;
+    color: white;
+}
+
+.manager-header-center{
+    flex: 1;
+}
+
+
+:deep(.el-breadcrumb__inner){
+    color: white !important;
+}
+
+:deep(.el-breadcrumb__item){
+    color: white !important;
+}
+
+.manager-header-right img{
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+.el-tooltip__trigger{
+    outline: none;
+}
+
+/*  侧边栏  */
+.manager-main-Left{
+    width: 200px;
+    height: calc(100vh - 60px);
+    box-shadow: 0 0 6px rgba(0, 21, 41, .31);
+
+}
+
+.el-menu{
+    width: 200px;
+    height: 100%;
+    background-color: white;
+}
+
+:deep(.el-menu .is-active){
+    color: white;
+    background-color: #1111e3 !important;
+}
+
+/* 主题区域 */
+.manager-main-right{
+    padding: 20px;
+    height: calc(100vh - 60px);
+    width: 100%;
+}
+
+

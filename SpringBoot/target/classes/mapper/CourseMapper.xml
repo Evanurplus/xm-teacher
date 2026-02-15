@@ -1,0 +1,51 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.CourseMapper">
+
+    <select id="selectAll" resultType="com.example.entity.Course">
+        select * from `course`
+        <where>
+            <if test="name != null"> and name like concat('%', #{name}, '%')</if>
+        </where>
+    </select>
+
+    <delete id="deleteById">
+        delete from `course`
+        where id = #{id}
+    </delete>
+
+    <!-- insert into course (username, password, ...) values ('course', 'course', ...) -->
+    <insert id="insert" parameterType="com.example.entity.Course" useGeneratedKeys="true">
+        insert into `course`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="name != null">name,</if>
+            <if test="descr != null">descr,</if>
+            <if test="teacherName != null">teacher_name,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="name != null">#{name},</if>
+            <if test="descr != null">#{descr},</if>
+            <if test="teacherName != null">#{teacherName},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.Course">
+        update `course`
+        <set>
+            <if test="name != null">
+                name = #{name},
+            </if>
+            <if test="descr != null">
+                descr = #{descr},
+            </if>
+            <if test="teacher_name != null">
+                teacherName = #{teacherName},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>
